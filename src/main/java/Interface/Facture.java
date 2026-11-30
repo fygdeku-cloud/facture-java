@@ -249,10 +249,12 @@ public class Facture extends javax.swing.JFrame {
                     facture_q.replace(nom, facture_q.get(nom) + q);
                     System.out.println("Contains : "+facture_q);
                     liste.setText("<html>"+liste.getText() +"<br>"+ facture_q.toString()+"</html>");
+                    qut.setText(String.valueOf(0));
                 }else{
                     facture_q.put(nom, q);
                     System.out.println(facture_q);
                     liste.setText("<html>"+liste.getText() +"<br>"+ facture_q.toString()+"</html>");
+                    qut.setText(String.valueOf(0));
                 }
                 
                 
@@ -293,13 +295,14 @@ public class Facture extends javax.swing.JFrame {
     private void totalFactureActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_totalFactureActionPerformed
         double total = 0;
         double tva;
+        
         if(chkTVA.isSelected()){
             for(Map.Entry<String, Double> valeur : facture_p.entrySet()){
                 total +=valeur.getValue();
             }
-            tva = (total * 19.25) / 100;
+            tva = (int) (total * 19.25) / 100;
             total +=tva;
-            ibiTotal.setText(" TOTAL + TVA : "+String.valueOf(total)+" FCFA");
+            ibiTotal.setText(" TOTAL + TVA + REMISE: "+String.valueOf(total)+" FCFA");
         }else{
             for(Map.Entry<String, Double> valeur : facture_p.entrySet()){
                 total +=valeur.getValue();
